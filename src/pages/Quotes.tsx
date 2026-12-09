@@ -1,170 +1,216 @@
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal } from "lucide-react";
+
 import { useLanguage } from "../hooks/useLanguage";
 import QuoteCard from "../components/quotes/QuoteCard";
 
-const quotes = [
-  {
-    id: 1,
-    quote: "The only way to do great work is to love what you do.",
-    translatedQuote: "الطريقة الوحيدة لإنجاز عمل عظيم هي أن تحب ما تفعله.",
-    author: "Steve Jobs",
-    category: "Motivation",
-    translatedCategory: "التحفيز",
-  },
-  {
-    id: 2,
-    quote: "Life is what happens when you're busy making other plans.",
-    translatedQuote: "الحياة هي ما يحدث بينما تكون مشغولًا بوضع خطط أخرى.",
-    author: "John Lennon",
-    category: "Life",
-    translatedCategory: "الحياة",
-  },
-  {
-    id: 3,
-    quote: "Knowing yourself is the beginning of all wisdom.",
-    translatedQuote: "معرفة نفسك هي بداية كل حكمة.",
-    author: "Aristotle",
-    category: "Wisdom",
-    translatedCategory: "الحكمة",
-  },
-  {
-    id: 4,
-    quote:
-      "Success is not final, failure is not fatal: it is the courage to continue that counts.",
-    translatedQuote:
-      "النجاح ليس نهائيًا، والفشل ليس قاتلًا؛ ما يهم هو الشجاعة للاستمرار.",
-    author: "Winston Churchill",
-    category: "Success",
-    translatedCategory: "النجاح",
-  },
-  {
-    id: 5,
-    quote:
-      "The future belongs to those who believe in the beauty of their dreams.",
-    translatedQuote: "المستقبل ينتمي إلى أولئك الذين يؤمنون بجمال أحلامهم.",
-    author: "Eleanor Roosevelt",
-    category: "Dreams",
-    translatedCategory: "الأحلام",
-  },
-  {
-    id: 6,
-    quote: "It always seems impossible until it's done.",
-    translatedQuote: "يبدو الأمر مستحيلًا دائمًا حتى يتم إنجازه.",
-    author: "Nelson Mandela",
-    category: "Courage",
-    translatedCategory: "الشجاعة",
-  },
-];
+import quotes from "../data/quotes.json";
+import authors from "../data/authors.json";
+import categories from "../data/categories.json";
 
 function Quotes() {
   const { isArabic } = useLanguage();
 
-  const categories = [
-    {
-      category: "ALL",
-      translatedCategory: "الكل",
-    },
-    {
-      category: "Life",
-      translatedCategory: "الحياة",
-    },
-    {
-      category: "Wisdom",
-      translatedCategory: "الحكمة",
-    },
-    {
-      category: "Motivation",
-      translatedCategory: "التحفيز",
-    },
-    {
-      category: "Success",
-      translatedCategory: "النجاح",
-    },
-    {
-      category: "Philosophy",
-      translatedCategory: "الفلسفة",
-    },
-  ];
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [search, setSearch] = useState("");
+
+  const [sortOrder, setSortOrder] = useState("newest");
+
+  const selectedCategory = searchParams.get("category") ?? "all";
+
+  const getAuthor = (authorId: number) =>
+    authors.find((author) => author.id === authorId);
+
+  const getCategory = (categoryId: number) =>
+    categories.find((category) => category.id === categoryId);
+
+  const displayedQuotes = useMemo(() => {
+    let result = quotes.map((quote) => {
+      const author = getAuthor(quote.authorId);
+      const category = getCategory(quote.categoryId);
+
+      return {
+        id: quote.id,
+        quote: quote.originalText,
+        translatedQuote: quote.translations?.ar ?? quote.originalText,
+        author: author?.name ?? "Unknown Author",
+        category: category?.translations.en.name ?? "Uncategorized",
+        translatedCategory: category?.translations.ar.name ?? "غير مصنف",
+        categorySlug: category?.slug ?? "",
+      };
+    });
+
+    if (selectedCategory !== "all") {
+      result = result.filter(
+        (quote) => quote.categorySlug === selectedCategory,
+      );
+    }
+
+    const normalizedSearch = search.trim().toLowerCase();
+
+    if (normalizedSearch) {
+      result = result.filter((quote) => {
+        return (
+          quote.quote.toLowerCase().includes(normalizedSearch) ||
+          quote.translatedQuote.includes(search.trim()) ||
+          quote.author.toLowerCase().includes(normalizedSearch) ||
+          quote.category.toLowerCase().includes(normalizedSearch) ||
+          quote.translatedCategory.includes(search.trim())
+        );
+      });
+    }
+
+    if (sortOrder === "newest") {
+      result.sort((a, b) => b.id - a.id);
+    } else if (sortOrder === "oldest") {
+      result.sort((a, b) => a.id - b.id);
+    }
+
+    return result;
+  }, [search, selectedCategory, sortOrder]);
+
+  const handleCategoryChange = (slug: string) => {
+    if (slug === "all") {
+      setSearchParams({});
+    } else {
+      setSearchParams({ category: slug });
+    }
+  };
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-6 py-16 md:py-24">
-      {/* Page Heading */}
-      <section className="mb-14 text-center">
-        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-          {isArabic ? "اكتشف الكلمات" : "Discover the Words"}
-        </span>
+    <main className="min-h-screen bg-background">
+      {/* Filters */}
+      <section className="mx-auto max-w-7xl px-6 py-12">
+        <div className="flex flex-col gap-6">
+          {/* Search */}
+          <div className="relative">
+            <Search
+              size={19}
+              className={`absolute top-1/2 -translate-y-1/2 text-muted ${
+                isArabic ? "right-5" : "left-5"
+              }`}
+            />
 
-        <h1
-          className={`mt-5 text-4xl text-foreground md:text-6xl ${
-            isArabic ? "font-arabic" : "font-heading"
-          }`}
-        >
-          {isArabic ? "مجموعة الاقتباسات" : "Explore Quotes"}
-        </h1>
+            <input
+              type="text"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder={
+                isArabic
+                  ? "ابحث عن اقتباس أو مؤلف..."
+                  : "Search quotes or authors..."
+              }
+              className={`h-14 w-full border border-border bg-background px-14 text-sm text-foreground outline-none transition-colors focus:border-accent ${
+                isArabic ? "font-arabic text-right" : ""
+              }`}
+            />
+          </div>
 
-        <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-muted md:text-base">
-          {isArabic
-            ? "اكتشف أفكارًا ملهمة وحكمًا خالدة من عقول غيّرت العالم."
-            : "Discover inspiring thoughts and timeless wisdom from minds that shaped the world."}
-        </p>
-      </section>
-
-      {/* Search */}
-      <section className="mx-auto mb-10 max-w-2xl">
-        <div className="flex items-center border border-border bg-card px-4 py-2">
-          <Search size={19} className="shrink-0 text-muted" />
-
-          <input
-            type="text"
-            placeholder={
-              isArabic
-                ? "ابحث عن اقتباس أو مؤلف..."
-                : "Search quotes or authors..."
-            }
-            className={`min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted ${
-              isArabic ? "font-arabic" : ""
-            }`}
-          />
-
-          <button
-            aria-label="Filter quotes"
-            className="border-l border-border pl-4 text-muted transition-colors hover:text-accent"
-          >
-            <SlidersHorizontal size={19} />
-          </button>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section className="mb-12">
-        <div className="flex flex-wrap justify-center gap-3">
-          {categories.map((category) => (
+          {/* Category Filters */}
+          <div className="flex flex-wrap gap-3">
             <button
-              key={category.category}
-              className="border border-border px-5 py-2 text-xs font-medium text-muted transition-all hover:border-accent hover:bg-accent hover:text-white"
+              onClick={() => handleCategoryChange("all")}
+              className={`border px-5 py-3 text-sm transition-colors ${
+                selectedCategory === "all"
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border bg-background text-muted hover:border-accent hover:text-accent"
+              }`}
             >
-              {isArabic ? category.translatedCategory : category.category}
+              {isArabic ? "الكل" : "All"}
             </button>
-          ))}
+
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => handleCategoryChange(category.slug)}
+                className={`border px-5 py-3 text-sm transition-colors ${
+                  selectedCategory === category.slug
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border bg-background text-muted hover:border-accent hover:text-accent"
+                }`}
+              >
+                {isArabic
+                  ? category.translations.ar.name
+                  : category.translations.en.name}
+              </button>
+            ))}
+          </div>
         </div>
-      </section>
 
-      {/* Results Header */}
-      <div className="mb-8 flex items-center justify-between border-b border-border pb-5">
-        <p className="text-sm text-muted">
-          {isArabic ? "6 اقتباسات" : "6 Quotes"}
-        </p>
+        {/* Results Header */}
+        <div className="mt-12 flex flex-col justify-between gap-5 border-b border-border pb-6 sm:flex-row sm:items-center">
+          <p className="text-sm font-medium text-muted">
+            {displayedQuotes.length} {isArabic ? "اقتباسات" : "Quotes"}
+          </p>
 
-        <button className="text-sm text-muted transition-colors hover:text-accent">
-          {isArabic ? "الأحدث أولًا" : "Newest First"}
-        </button>
-      </div>
+          <div className="flex items-center gap-3">
+            <SlidersHorizontal size={17} className="text-muted" />
 
-      {/* Quotes Grid */}
-      <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {quotes.map((quote) => (
-          <QuoteCard key={quote.id} quote={quote} />
-        ))}
+            <label htmlFor="sort" className="text-sm text-muted">
+              {isArabic ? "الترتيب:" : "Sort by:"}
+            </label>
+
+            <select
+              id="sort"
+              value={sortOrder}
+              onChange={(event) => setSortOrder(event.target.value)}
+              className="border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
+            >
+              <option value="newest">
+                {isArabic ? "الأحدث" : "Newest First"}
+              </option>
+
+              <option value="oldest">
+                {isArabic ? "الأقدم" : "Oldest First"}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        {/* Quotes Grid */}
+        {displayedQuotes.length > 0 ? (
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {displayedQuotes.map((quote) => (
+              <QuoteCard
+                key={quote.id}
+                quote={{
+                  id: quote.id,
+                  quote: quote.quote,
+                  translatedQuote: quote.translatedQuote,
+                  author: quote.author,
+                  category: quote.category,
+                  translatedCategory: quote.translatedCategory,
+                }}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="py-24 text-center">
+            <Search size={35} className="mx-auto text-accent/50" />
+
+            <h2 className="mt-6 text-xl font-semibold text-foreground">
+              {isArabic ? "لم يتم العثور على اقتباسات" : "No Quotes Found"}
+            </h2>
+
+            <p className="mt-3 text-sm text-muted">
+              {isArabic
+                ? "جرّب تغيير كلمات البحث أو التصنيف."
+                : "Try changing your search or selected category."}
+            </p>
+
+            <button
+              onClick={() => {
+                setSearch("");
+                handleCategoryChange("all");
+              }}
+              className="mt-6 text-sm font-semibold text-accent hover:underline"
+            >
+              {isArabic ? "مسح الفلاتر" : "Clear Filters"}
+            </button>
+          </div>
+        )}
       </section>
     </main>
   );

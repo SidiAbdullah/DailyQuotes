@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "slug": "wisdom",
+    "translations": {
+      "en": {
+        "name": "Wisdom",
+        "description": "Thoughts about knowledge, understanding, and the lessons of life."
+      },
+      "ar": {
+        "name": "الحكمة",
+        "description": "تأملات حول المعرفة والفهم ودروس الحياة."
+      }
+    }
+  },
+  {
+    "id": 2,
+    "slug": "life",
+    "translations": {
+      "en": {
+        "name": "Life",
+        "description": "Reflections on life, existence, and the human experience."
+      },
+      "ar": {
+        "name": "الحياة",
+        "description": "تأملات حول الحياة والوجود والتجربة الإنسانية."
+      }
+    }
+  },
+  {
+    "id": 3,
+    "slug": "motivation",
+    "translations": {
+      "en": {
+        "name": "Motivation",
+        "description": "Words that inspire action, courage, and determination."
+      },
+      "ar": {
+        "name": "التحفيز",
+        "description": "كلمات تلهم العمل والشجاعة والإصرار."
+      }
+    }
+  },
+  {
+    "id": 4,
+    "slug": "success",
+    "translations": {
+      "en": {
+        "name": "Success",
+        "description": "Ideas about achievement, ambition, and personal growth."
+      },
+      "ar": {
+        "name": "النجاح",
+        "description": "أفكار حول الإنجاز والطموح والتطور الشخصي."
+      }
+    }
+  },
+  {
+    "id": 5,
+    "slug": "philosophy",
+    "translations": {
+      "en": {
+        "name": "Philosophy",
+        "description": "Deep questions about existence, meaning, and human nature."
+      },
+      "ar": {
+        "name": "الفلسفة",
+        "description": "أسئلة عميقة حول الوجود والمعنى والطبيعة الإنسانية."
+      }
+    }
+  },
+  {
+    "id": 6,
+    "slug": "love",
+    "translations": {
+      "en": {
+        "name": "Love",
+        "description": "Thoughts about love, affection, relationships, and the human heart."
+      },
+      "ar": {
+        "name": "الحب",
+        "description": "تأملات حول الحب والمودة والعلاقات الإنسانية والقلب."
+      }
+    }
+  },
+  {
+    "id": 7,
+    "slug": "friendship",
+    "translations": {
+      "en": {
+        "name": "Friendship",
+        "description": "Reflections on friendship, loyalty, trust, and meaningful connections."
+      },
+      "ar": {
+        "name": "الصداقة",
+        "description": "تأملات حول الصداقة والوفاء والثقة والعلاقات الصادقة."
+      }
+    }
+  },
+  {
+    "id": 8,
+    "slug": "courage",
+    "translations": {
+      "en": {
+        "name": "Courage",
+        "description": "Words about bravery, resilience, and facing life's challenges."
+      },
+      "ar": {
+        "name": "الشجاعة",
+        "description": "كلمات عن الشجاعة والصمود ومواجهة تحديات الحياة."
+      }
+    }
+  },
+  {
+    "id": 9,
+    "slug": "dreams",
+    "translations": {
+      "en": {
+        "name": "Dreams",
+        "description": "Ideas about hopes, aspirations, imagination, and possibilities."
+      },
+      "ar": {
+        "name": "الأحلام",
+        "description": "أفكار حول الآمال والطموحات والخيال والإمكانات."
+      }
+    }
+  },
+  {
+    "id": 10,
+    "slug": "happiness",
+    "translations": {
+      "en": {
+        "name": "Happiness",
+        "description": "Reflections on joy, gratitude, peace, and a fulfilling life."
+      },
+      "ar": {
+        "name": "السعادة",
+        "description": "تأملات حول الفرح والامتنان والسلام والحياة المليئة بالرضا."
+      }
+    }
+  }
+]

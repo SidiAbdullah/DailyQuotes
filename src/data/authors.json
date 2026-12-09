@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Marcus Aurelius",
+    "birthDate": "0121-04-26",
+    "deathDate": "0180-03-17"
+  },
+  {
+    "id": 2,
+    "name": "Oscar Wilde",
+    "birthDate": "1854-10-16",
+    "deathDate": "1900-11-30"
+  },
+  {
+    "id": 3,
+    "name": "Maya Angelou",
+    "birthDate": "1928-04-04",
+    "deathDate": "2014-05-28"
+  },
+  {
+    "id": 4,
+    "name": "Albert Einstein",
+    "birthDate": "1879-03-14",
+    "deathDate": "1955-04-18"
+  },
+  {
+    "id": 5,
+    "name": "Eleanor Roosevelt",
+    "birthDate": "1884-10-11",
+    "deathDate": "1962-11-07"
+  },
+  {
+    "id": 6,
+    "name": "Helen Keller",
+    "birthDate": "1880-06-27",
+    "deathDate": "1968-06-01"
+  },
+  {
+    "id": 7,
+    "name": "Martin Luther King Jr.",
+    "birthDate": "1929-01-15",
+    "deathDate": "1968-04-04"
+  },
+  {
+    "id": 8,
+    "name": "William Shakespeare",
+    "birthDate": "1564-04-23",
+    "deathDate": "1616-04-23"
+  },
+  {
+    "id": 9,
+    "name": "Jane Austen",
+    "birthDate": "1775-12-16",
+    "deathDate": "1817-07-18"
+  },
+  {
+    "id": 10,
+    "name": "Ralph Waldo Emerson",
+    "birthDate": "1803-05-25",
+    "deathDate": "1882-04-27"
+  },
+  {
+    "id": 11,
+    "name": "Emily Dickinson",
+    "birthDate": "1830-12-10",
+    "deathDate": "1886-05-15"
+  },
+  {
+    "id": 12,
+    "name": "Robert Frost",
+    "birthDate": "1874-03-26",
+    "deathDate": "1963-01-29"
+  }
+]

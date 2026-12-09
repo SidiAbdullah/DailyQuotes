@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Services\\Implementations\\QuoteService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:BackEnd\\DailyQuotes.API\\Services\\Implementations\\QuoteService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:BackEnd\\DailyQuotes.API\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Controllers\\QuotesController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:BackEnd\\DailyQuotes.API\\Controllers\\QuotesController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Program.cs",
+              "RelativeDocumentMoniker": "BackEnd\\DailyQuotes.API\\Program.cs",
+              "ToolTip": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Program.cs",
+              "RelativeToolTip": "BackEnd\\DailyQuotes.API\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:25:02.252Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "QuotesController.cs",
+              "DocumentMoniker": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Controllers\\QuotesController.cs",
+              "RelativeDocumentMoniker": "BackEnd\\DailyQuotes.API\\Controllers\\QuotesController.cs",
+              "ToolTip": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Controllers\\QuotesController.cs",
+              "RelativeToolTip": "BackEnd\\DailyQuotes.API\\Controllers\\QuotesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:25:44.305Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "QuoteService.cs",
+              "DocumentMoniker": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Services\\Implementations\\QuoteService.cs",
+              "RelativeDocumentMoniker": "BackEnd\\DailyQuotes.API\\Services\\Implementations\\QuoteService.cs",
+              "ToolTip": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\DailyQuotes\\BackEnd\\DailyQuotes.API\\Services\\Implementations\\QuoteService.cs",
+              "RelativeToolTip": "BackEnd\\DailyQuotes.API\\Services\\Implementations\\QuoteService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAHQAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:24:14.352Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

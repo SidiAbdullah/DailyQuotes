@@ -65,13 +65,6 @@ function Navbar() {
         </div>
 
         <div className="hidden items-center gap-6 md:flex">
-          <Link to="/quotes" aria-label="Search quotes">
-            <Search
-              size={19}
-              className="text-muted transition-colors hover:text-accent"
-            />
-          </Link>
-
           <button
             onClick={toggleTheme}
             aria-label="Toggle dark mode"

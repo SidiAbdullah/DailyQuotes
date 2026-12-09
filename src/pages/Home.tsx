@@ -1,110 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Heart,
-  Lightbulb,
-  Sparkles,
-  Compass,
-  Target,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 
 import FeaturedQuote from "../components/quotes/FeaturedQuote";
 import QuoteCard from "../components/quotes/QuoteCard";
 import { useLanguage } from "../hooks/useLanguage";
 
-const quotes = [
-  {
-    id: 1,
-    quote: "The only way to do great work is to love what you do.",
-    translatedQuote: "الطريقة الوحيدة لإنجاز عمل عظيم هي أن تحب ما تفعله.",
-    author: "Steve Jobs",
-    category: "Motivation",
-    translatedCategory: "التحفيز",
-  },
-  {
-    id: 2,
-    quote: "Life is what happens when you're busy making other plans.",
-    translatedQuote: "الحياة هي ما يحدث بينما أنت مشغول بوضع خطط أخرى.",
-    author: "John Lennon",
-    category: "Life",
-    translatedCategory: "الحياة",
-  },
-  {
-    id: 3,
-    quote: "Knowing yourself is the beginning of all wisdom.",
-    translatedQuote: "معرفة نفسك هي بداية كل حكمة.",
-    author: "Aristotle",
-    category: "Wisdom",
-    translatedCategory: "الحكمة",
-  },
-  {
-    id: 4,
-    quote: "Success is not final, failure is not fatal.",
-    translatedQuote: "النجاح ليس نهائيًا، والفشل ليس قاتلًا.",
-    author: "Winston Churchill",
-    category: "Success",
-    translatedCategory: "النجاح",
-  },
-  {
-    id: 5,
-    quote:
-      "The future belongs to those who believe in the beauty of their dreams.",
-    translatedQuote: "المستقبل ملك لأولئك الذين يؤمنون بجمال أحلامهم.",
-    author: "Eleanor Roosevelt",
-    category: "Dreams",
-    translatedCategory: "الأحلام",
-  },
-  {
-    id: 6,
-    quote: "It always seems impossible until it's done.",
-    translatedQuote: "يبدو الأمر مستحيلًا دائمًا حتى يتم إنجازه.",
-    author: "Nelson Mandela",
-    category: "Courage",
-    translatedCategory: "الشجاعة",
-  },
-];
-
-const categories = [
-  {
-    name: "Life",
-    arabicName: "الحياة",
-    slug: "life",
-    icon: Compass,
-  },
-  {
-    name: "Wisdom",
-    arabicName: "الحكمة",
-    slug: "wisdom",
-    icon: Lightbulb,
-  },
-  {
-    name: "Love",
-    arabicName: "الحب",
-    slug: "love",
-    icon: Heart,
-  },
-  {
-    name: "Motivation",
-    arabicName: "التحفيز",
-    slug: "motivation",
-    icon: Target,
-  },
-  {
-    name: "Success",
-    arabicName: "النجاح",
-    slug: "success",
-    icon: Sparkles,
-  },
-  {
-    name: "Philosophy",
-    arabicName: "الفلسفة",
-    slug: "philosophy",
-    icon: BookOpen,
-  },
-];
+import quotes from "../data/quotes.json";
+import authors from "../data/authors.json";
+import categories from "../data/categories.json";
 
 function getDailyQuoteIndex(length: number) {
   const date = new Date().toISOString().slice(0, 10);
@@ -114,237 +18,368 @@ function getDailyQuoteIndex(length: number) {
 }
 
 function Home() {
-  const dailyQuoteIndex = getDailyQuoteIndex(quotes.length);
-  const dailyQuote = quotes[dailyQuoteIndex];
-  const otherQuotes = quotes.filter((_, index) => index !== dailyQuoteIndex);
-
   const { isArabic } = useLanguage();
 
   const carouselRef = useRef<HTMLDivElement>(null);
-  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
 
-  // Automatically scroll through quotes.
+  const [isPaused, setIsPaused] = useState(false);
+
+  const dailyQuote =
+    quotes.length > 0 ? quotes[getDailyQuoteIndex(quotes.length)] : null;
+
+  const otherQuotes = quotes.filter((quote) => quote.id !== dailyQuote?.id);
+
+  const getAuthor = (authorId: number) =>
+    authors.find((author) => author.id === authorId);
+
+  const getCategory = (categoryId: number) =>
+    categories.find((category) => category.id === categoryId);
+
+  const dailyAuthor = dailyQuote ? getAuthor(dailyQuote.authorId) : null;
+
+  const dailyCategory = dailyQuote ? getCategory(dailyQuote.categoryId) : null;
+
+  const displayedQuotes = otherQuotes.map((quote) => {
+    const author = getAuthor(quote.authorId);
+    const category = getCategory(quote.categoryId);
+
+    return {
+      id: quote.id,
+      quote: quote.originalText,
+      translatedQuote: quote.translations?.ar ?? quote.originalText,
+      author: author?.name ?? "Unknown Author",
+      category: category?.translations.en.name ?? "Uncategorized",
+      translatedCategory: category?.translations.ar.name ?? "غير مصنف",
+    };
+  });
+
+  const scrollCarousel = (direction: "left" | "right") => {
+    if (!carouselRef.current) return;
+
+    const amount = direction === "left" ? -360 : 360;
+
+    carouselRef.current.scrollBy({
+      left: isArabic ? -amount : amount,
+      behavior: "smooth",
+    });
+  };
+
   useEffect(() => {
-    const container = carouselRef.current;
-
-    if (!container || isCarouselPaused) return;
+    if (isPaused || otherQuotes.length <= 1) return;
 
     const interval = setInterval(() => {
-      const maxScroll = container.scrollWidth - container.clientWidth;
+      if (!carouselRef.current) return;
 
-      if (maxScroll <= 0) return;
+      const element = carouselRef.current;
 
-      const isAtEnd = container.scrollLeft >= maxScroll - 10;
+      const maxScroll = element.scrollWidth - element.clientWidth;
+      const currentScroll = Math.abs(element.scrollLeft);
 
-      if (isAtEnd) {
-        container.scrollTo({
+      if (currentScroll >= maxScroll - 10) {
+        element.scrollTo({
           left: 0,
           behavior: "smooth",
         });
       } else {
-        container.scrollBy({
-          left: 360,
+        element.scrollBy({
+          left: isArabic ? -360 : 360,
           behavior: "smooth",
         });
       }
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [isCarouselPaused]);
-
-  // Manually navigate through the carousel.
-  const scrollCarousel = (direction: "next" | "previous") => {
-    const container = carouselRef.current;
-
-    if (!container) return;
-
-    container.scrollBy({
-      left: direction === "next" ? 360 : -360,
-      behavior: "smooth",
-    });
-  };
+  }, [isPaused, isArabic, otherQuotes.length]);
 
   return (
-    <main className="mx-auto max-w-7xl px-6 pb-20 pt-10 md:pt-16">
-      {/* Quote of the Day */}
-      <section>
-        <div className="mb-7 flex items-center gap-3">
-          <span className="h-px w-8 bg-accent" />
+    <main dir={isArabic ? "rtl" : "ltr"}>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-background">
+        {/* Decorative Elements */}
+        <div className="pointer-events-none absolute -top-40 left-1/3 h-[450px] w-[450px] rounded-full bg-accent/5 blur-[100px]" />
 
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-            {isArabic ? "اقتباس اليوم" : "Quote of the Day"}
-          </p>
-        </div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 md:grid-cols-2 md:gap-20 md:py-8">
+          {/* Hero Content */}
+          <div className="relative z-10">
+            <h1
+              className={`max-w-xl text-5xl font-semibold leading-[1.2] tracking-tight text-foreground md:text-6xl lg:text-7xl ${
+                isArabic ? "font-arabic" : "font-heading"
+              }`}
+            >
+              {isArabic ? (
+                <>
+                  كلمات عظيمة،
+                  <span className="mt-2 block text-accent">وأفكار تبقى.</span>
+                </>
+              ) : (
+                <>
+                  Words that inspire.
+                  <span className="mt-2 block text-accent">
+                    Ideas that stay.
+                  </span>
+                </>
+              )}
+            </h1>
 
-        <FeaturedQuote
-          quote={dailyQuote.quote}
-          translatedQuote={dailyQuote.translatedQuote}
-          author={dailyQuote.author}
-          category={
-            isArabic ? dailyQuote.translatedCategory : dailyQuote.category
-          }
-        />
-      </section>
-
-      {/* More Quotes Carousel */}
-      <section className="mt-20">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              {isArabic ? "اكتشف المزيد" : "Keep Exploring"}
-            </p>
-
-            <h2 className="font-heading text-3xl font-semibold text-foreground md:text-4xl">
-              {isArabic ? "كلمات تستحق القراءة" : "Words Worth Reading"}
-            </h2>
-
-            <p className="mt-3 text-sm text-muted">
+            <p
+              className={`mt-8 max-w-lg text-base leading-8 text-muted md:text-lg ${
+                isArabic ? "font-arabic" : ""
+              }`}
+            >
               {isArabic
-                ? "مجموعة من الأفكار والكلمات التي قد تغيّر نظرتك للأشياء."
-                : "Thoughts and words that might change the way you see things."}
+                ? "اكتشف مجموعة من الاقتباسات الملهمة والأفكار العميقة من عقول تركت أثرًا في العالم."
+                : "Discover timeless quotes and meaningful thoughts from remarkable minds throughout history."}
             </p>
-          </div>
 
-          {/* Carousel Controls */}
-          <div className="hidden items-center gap-2 sm:flex">
-            <button
-              type="button"
-              onClick={() => scrollCarousel("previous")}
-              aria-label="Previous quotes"
-              className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
-            >
-              {isArabic ? <ArrowRight size={18} /> : <ArrowLeft size={18} />}
-            </button>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Link
+                to="/quotes"
+                className="group inline-flex items-center gap-4 bg-foreground px-7 py-4 text-sm font-semibold text-background transition-all hover:bg-accent"
+              >
+                {isArabic ? "استكشف الاقتباسات" : "Explore Quotes"}
 
-            <button
-              type="button"
-              onClick={() => scrollCarousel("next")}
-              aria-label="Next quotes"
-              className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
-            >
-              {isArabic ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
-            </button>
-          </div>
-        </div>
+                {isArabic ? (
+                  <ArrowLeft
+                    size={17}
+                    className="transition-transform group-hover:-translate-x-1"
+                  />
+                ) : (
+                  <ArrowRight
+                    size={17}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                )}
+              </Link>
 
-        {/* Carousel Track */}
-        <div
-          ref={carouselRef}
-          dir="ltr"
-          onMouseEnter={() => setIsCarouselPaused(true)}
-          onMouseLeave={() => setIsCarouselPaused(false)}
-          onTouchStart={() => setIsCarouselPaused(true)}
-          onTouchEnd={() => setIsCarouselPaused(false)}
-          onFocusCapture={() => setIsCarouselPaused(true)}
-          onBlurCapture={(event) => {
-            const nextTarget = event.relatedTarget;
-
-            if (
-              !nextTarget ||
-              !event.currentTarget.contains(nextTarget as Node)
-            ) {
-              setIsCarouselPaused(false);
-            }
-          }}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {otherQuotes.map((quote) => (
-            <div
-              key={quote.id}
-              className="mt-5 w-[85%] min-w-[280px] max-w-[380px] shrink-0 snap-start md:w-[45%] lg:w-[32%]"
-              dir={isArabic ? "rtl" : "ltr"}
-            >
-              <QuoteCard quote={quote} />
+              <Link
+                to="/categories"
+                className="inline-flex items-center gap-3 border border-border px-7 py-4 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                {isArabic ? "تصفح التصنيفات" : "Browse Categories"}
+              </Link>
             </div>
-          ))}
+
+            {/* Small Statistics */}
+            <div className="mt-16 flex items-center gap-10 border-t border-border pt-8">
+              <div>
+                <p className="font-heading text-2xl font-semibold text-foreground">
+                  {quotes.length}
+                </p>
+
+                <p className="mt-1 text-xs text-muted">
+                  {isArabic ? "اقتباسات" : "Quotes"}
+                </p>
+              </div>
+
+              <div className="h-10 w-px bg-border" />
+
+              <div>
+                <p className="font-heading text-2xl font-semibold text-foreground">
+                  {authors.length}
+                </p>
+
+                <p className="mt-1 text-xs text-muted">
+                  {isArabic ? "مؤلفون" : "Authors"}
+                </p>
+              </div>
+
+              <div className="h-10 w-px bg-border" />
+
+              <div>
+                <p className="font-heading text-2xl font-semibold text-foreground">
+                  {categories.length}
+                </p>
+
+                <p className="mt-1 text-xs text-muted">
+                  {isArabic ? "تصنيفات" : "Categories"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Featured Quote */}
+          <div className="relative">
+            <div className="absolute -right-8 -top-8 h-40 w-40 border border-accent/20" />
+
+            <div className="absolute -bottom-8 -left-8 h-40 w-40 bg-accent/5" />
+
+            <div className="relative z-10">
+              <div className="mb-5 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <BookOpen size={17} className="text-accent" />
+
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                    {isArabic ? "اقتباس اليوم" : "Quote of the Day"}
+                  </span>
+                </div>
+
+                <span className="h-px flex-1 bg-border mx-5" />
+              </div>
+
+              {dailyQuote && dailyAuthor && dailyCategory && (
+                <FeaturedQuote
+                  quote={dailyQuote.originalText}
+                  translatedQuote={dailyQuote.translations?.ar}
+                  author={dailyAuthor.name}
+                  category={dailyCategory.translations.en.name}
+                  translatedCategory={dailyCategory.translations.ar.name}
+                />
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="mt-5 text-center sm:hidden">
-          <p className="text-xs text-muted">
-            {isArabic ? "اسحب لاكتشاف المزيد ←" : "Swipe to discover more →"}
-          </p>
+        {/* Bottom Decoration */}
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+      </section>
+
+      {/* Recent Quotes */}
+      <section className="bg-background py-24 md:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          {/* Section Header */}
+          <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="h-px w-8 bg-accent" />
+
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                  {isArabic ? "اكتشف المزيد" : "Discover More"}
+                </span>
+              </div>
+
+              <h2
+                className={`text-3xl font-semibold text-foreground md:text-4xl ${
+                  isArabic ? "font-arabic" : "font-heading"
+                }`}
+              >
+                {isArabic ? "اقتباسات تستحق القراءة" : "Words Worth Reading"}
+              </h2>
+
+              <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
+                {isArabic
+                  ? "مجموعة مختارة من الأفكار التي قد تغيّر طريقة تفكيرك."
+                  : "A selection of thoughts that might change the way you see things."}
+              </p>
+            </div>
+
+            <Link
+              to="/quotes"
+              className="group inline-flex items-center gap-3 text-sm font-semibold text-foreground transition-colors hover:text-accent"
+            >
+              {isArabic ? "جميع الاقتباسات" : "View All Quotes"}
+
+              {isArabic ? (
+                <ArrowLeft
+                  size={17}
+                  className="transition-transform group-hover:-translate-x-1"
+                />
+              ) : (
+                <ArrowRight
+                  size={17}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              )}
+            </Link>
+          </div>
+
+          {/* Quotes Carousel */}
+          {displayedQuotes.length > 0 ? (
+            <>
+              <div
+                ref={carouselRef}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                onTouchStart={() => setIsPaused(true)}
+                onTouchEnd={() => setIsPaused(false)}
+                onFocus={() => setIsPaused(true)}
+                onBlur={() => setIsPaused(false)}
+                className="flex gap-6 overflow-x-auto scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {displayedQuotes.map((quote) => (
+                  <div
+                    key={quote.id}
+                    className="mt-6 min-w-[300px] flex-1 md:min-w-[340px]"
+                  >
+                    <QuoteCard quote={quote} />
+                  </div>
+                ))}
+              </div>
+
+              {/* Carousel Controls */}
+              <div className="mt-5 flex items-center justify-between">
+                <span className="text-xs text-muted">
+                  {isArabic
+                    ? "اكتشف المزيد من الاقتباسات"
+                    : "Discover more quotes"}
+                </span>
+
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => scrollCarousel("left")}
+                    aria-label="Previous quotes"
+                    className="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <ArrowLeft size={18} />
+                  </button>
+
+                  <button
+                    onClick={() => scrollCarousel("right")}
+                    aria-label="Next quotes"
+                    className="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <ArrowRight size={18} />
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <p className="py-12 text-center text-sm text-muted">
+              {isArabic
+                ? "لا توجد اقتباسات أخرى حاليًا."
+                : "No additional quotes available."}
+            </p>
+          )}
         </div>
       </section>
 
-      {/* Categories */}
-      <section className="mt-20">
-        <div className="mb-8 flex items-end justify-between gap-4">
+      {/* Closing Section */}
+      <section className="border-t border-border bg-background py-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-6 text-center md:flex-row md:text-start">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              {isArabic ? "تصفّح حسب الموضوع" : "Explore by Topic"}
-            </p>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              DailyQuotes
+            </span>
 
-            <h2 className="font-heading text-3xl font-semibold text-foreground md:text-4xl">
-              {isArabic ? "ماذا تبحث عنه؟" : "What speaks to you?"}
+            <h2
+              className={`mt-3 text-2xl font-semibold text-foreground md:text-3xl ${
+                isArabic ? "font-arabic" : "font-heading"
+              }`}
+            >
+              {isArabic
+                ? "هناك دائمًا فكرة تستحق الاكتشاف."
+                : "There is always an idea worth discovering."}
             </h2>
           </div>
 
           <Link
-            to="/categories"
-            className="hidden text-sm font-medium text-accent transition-colors hover:text-foreground sm:block"
+            to="/quotes"
+            className="group inline-flex shrink-0 items-center gap-3 border-b border-accent pb-2 text-sm font-semibold text-foreground transition-colors hover:text-accent"
           >
-            {isArabic ? "كل التصنيفات ←" : "All Categories →"}
+            {isArabic ? "ابدأ الاستكشاف" : "Start Exploring"}
+
+            {isArabic ? (
+              <ArrowLeft
+                size={17}
+                className="transition-transform group-hover:-translate-x-1"
+              />
+            ) : (
+              <ArrowRight
+                size={17}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            )}
           </Link>
         </div>
-
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-          {categories.map(({ name, arabicName, slug, icon: Icon }) => (
-            <Link
-              key={slug}
-              to={`/quotes?category=${slug}`}
-              className="group flex min-h-[135px] flex-col justify-between border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
-            >
-              <Icon
-                size={22}
-                strokeWidth={1.5}
-                className="text-accent transition-transform group-hover:scale-110"
-              />
-
-              <div>
-                <h3 className="font-heading text-lg font-semibold text-foreground">
-                  {isArabic ? arabicName : name}
-                </h3>
-
-                <p className="mt-1 text-xs text-muted">
-                  {isArabic ? "اكتشف الاقتباسات" : "Explore quotes"}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <Link
-          to="/categories"
-          className="mt-5 block text-center text-sm font-medium text-accent sm:hidden"
-        >
-          {isArabic ? "عرض جميع التصنيفات ←" : "View all categories →"}
-        </Link>
-      </section>
-
-      {/* Final CTA */}
-      <section className="mt-24 border-y border-border py-14 text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-          {isArabic ? "المزيد من المعنى" : "More Meaning"}
-        </p>
-
-        <h2 className="font-heading text-3xl font-semibold text-foreground md:text-4xl">
-          {isArabic ? "كل كلمة تحمل فكرة." : "Every word carries an idea."}
-        </h2>
-
-        <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-muted">
-          {isArabic
-            ? "اكتشف مجموعة من الاقتباسات والأفكار من عقول تركت أثرًا في العالم."
-            : "Discover thoughts and quotes from minds that left their mark on the world."}
-        </p>
-
-        <Link
-          to="/quotes"
-          className="mt-7 inline-flex items-center gap-2 bg-foreground px-7 py-3 text-sm font-medium text-background transition-colors hover:bg-accent"
-        >
-          {isArabic ? "استكشف الاقتباسات" : "Explore Quotes"}
-
-          {isArabic ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
-        </Link>
       </section>
     </main>
   );

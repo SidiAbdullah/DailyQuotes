@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\BackEnd",
+    "\\BackEnd\\DailyQuotes.API",
+    "\\BackEnd\\DailyQuotes.API\\Controllers",
+    "\\BackEnd\\DailyQuotes.API\\DTOs",
+    "\\BackEnd\\DailyQuotes.API\\DTOs\\Quotes",
+    "\\BackEnd\\DailyQuotes.API\\Models\\Entities",
+    "\\BackEnd\\DailyQuotes.API\\Services",
+    "\\BackEnd\\DailyQuotes.API\\Services\\Implementations",
+    "\\BackEnd\\DailyQuotes.API\\Services\\Interfaces"
+  ],
+  "SelectedNode": "\\BackEnd\\DailyQuotes.API\\DTOs\\Quotes\\QuoteQueryParameters.cs",
+  "PreviewInSolutionExplorer": false
+}

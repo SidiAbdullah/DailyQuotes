@@ -1,0 +1,172 @@
+[
+  {
+    "id": 1,
+    "originalText": "You have power over your mind — not outside events. Realize this, and you will find strength.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "لديك سلطة على عقلك، وليس على الأحداث الخارجية. أدرك ذلك وستجد القوة."
+    },
+    "authorId": 1,
+    "categoryId": 1
+  },
+  {
+    "id": 2,
+    "originalText": "To live is the rarest thing in the world. Most people exist, that is all.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "أن تعيش حقًا هو أندر شيء في العالم، فمعظم الناس موجودون فحسب."
+    },
+    "authorId": 2,
+    "categoryId": 2
+  },
+  {
+    "id": 3,
+    "originalText": "Nothing will work unless you do.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "لن ينجح أي شيء ما لم تبذل أنت الجهد."
+    },
+    "authorId": 3,
+    "categoryId": 4
+  },
+  {
+    "id": 4,
+    "originalText": "The happiness of your life depends upon the quality of your thoughts.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "تعتمد سعادة حياتك على جودة أفكارك."
+    },
+    "authorId": 1,
+    "categoryId": 2
+  },
+  {
+    "id": 5,
+    "originalText": "Life is like riding a bicycle. To keep your balance, you must keep moving.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "الحياة تشبه ركوب الدراجة؛ لكي تحافظ على توازنك، عليك أن تواصل الحركة."
+    },
+    "authorId": 4,
+    "categoryId": 5
+  },
+  {
+    "id": 6,
+    "originalText": "No one can make you feel inferior without your consent.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "لا يستطيع أحد أن يجعلك تشعر بالنقص دون موافقتك."
+    },
+    "authorId": 5,
+    "categoryId": 8
+  },
+  {
+    "id": 7,
+    "originalText": "Alone we can do so little; together we can do so much.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "بمفردنا نستطيع فعل القليل، ولكن معًا نستطيع فعل الكثير."
+    },
+    "authorId": 6,
+    "categoryId": 7
+  },
+  {
+    "id": 8,
+    "originalText": "The time is always right to do what is right.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "الوقت مناسب دائمًا لفعل الصواب."
+    },
+    "authorId": 7,
+    "categoryId": 8
+  },
+  {
+    "id": 9,
+    "originalText": "We know what we are, but know not what we may be.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "نحن نعرف ما نحن عليه، لكننا لا نعرف ما يمكن أن نصبح عليه."
+    },
+    "authorId": 8,
+    "categoryId": 9
+  },
+  {
+    "id": 10,
+    "originalText": "There is no charm equal to tenderness of heart.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "لا يوجد سحر يضاهي رقة القلب."
+    },
+    "authorId": 9,
+    "categoryId": 6
+  },
+  {
+    "id": 11,
+    "originalText": "The only way to have a friend is to be one.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "الطريقة الوحيدة لامتلاك صديق هي أن تكون أنت صديقًا."
+    },
+    "authorId": 10,
+    "categoryId": 7
+  },
+  {
+    "id": 12,
+    "originalText": "Hope is the thing with feathers that perches in the soul.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "الأمل طائر ذو ريش يحطّ في الروح."
+    },
+    "authorId": 11,
+    "categoryId": 9
+  },
+  {
+    "id": 13,
+    "originalText": "The best way out is always through.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "أفضل طريق للخروج من المحنة هو أن تعبر من خلالها."
+    },
+    "authorId": 12,
+    "categoryId": 8
+  },
+  {
+    "id": 14,
+    "originalText": "Some are born great, some achieve greatness, and some have greatness thrust upon them.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "يولد بعض الناس عظماء، ويحقق بعضهم العظمة، وتُفرض العظمة على آخرين."
+    },
+    "authorId": 8,
+    "categoryId": 4
+  },
+  {
+    "id": 15,
+    "originalText": "A journey of a thousand miles begins with a single step.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "رحلة الألف ميل تبدأ بخطوة واحدة."
+    },
+    "authorId": 1,
+    "categoryId": 3
+  },
+  {
+    "id": 16,
+    "originalText": "The happiness of your life depends upon the quality of your thoughts.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "تعتمد سعادة حياتك على جودة أفكارك."
+    },
+    "authorId": 1,
+    "categoryId": 10
+  },
+  {
+    "id": 17,
+    "originalText": "It is never too late to be what you might have been.",
+    "originalLanguageCode": "en",
+    "translations": {
+      "ar": "ليس الأوان قد فات أبدًا لتصبح الشخص الذي كان بإمكانك أن تكونه."
+    },
+    "authorId": 10,
+    "categoryId": 9
+  }
+]
