@@ -322,7 +322,7 @@ function Categories() {
 
           <Link
             to="/quotes"
-            className="flex shrink-0 items-center gap-3 bg-accent px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#a17f4f]"
+            className="flex shrink-0 items-center gap-3 bg-accent px-7 py-4 text-sm font-semibold text-background transition-colors hover:bg-[#a17f4f]"
           >
             {isArabic ? "جميع الاقتباسات" : "Explore All Quotes"}
             {isArabic ? <ArrowLeft size={17} /> : <ArrowUpRight size={17} />}

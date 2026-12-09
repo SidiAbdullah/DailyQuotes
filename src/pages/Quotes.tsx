@@ -9,6 +9,7 @@ const quotes = [
     translatedQuote: "الطريقة الوحيدة لإنجاز عمل عظيم هي أن تحب ما تفعله.",
     author: "Steve Jobs",
     category: "Motivation",
+    translatedCategory: "التحفيز",
   },
   {
     id: 2,
@@ -16,6 +17,7 @@ const quotes = [
     translatedQuote: "الحياة هي ما يحدث بينما تكون مشغولًا بوضع خطط أخرى.",
     author: "John Lennon",
     category: "Life",
+    translatedCategory: "الحياة",
   },
   {
     id: 3,
@@ -23,6 +25,7 @@ const quotes = [
     translatedQuote: "معرفة نفسك هي بداية كل حكمة.",
     author: "Aristotle",
     category: "Wisdom",
+    translatedCategory: "الحكمة",
   },
   {
     id: 4,
@@ -32,6 +35,7 @@ const quotes = [
       "النجاح ليس نهائيًا، والفشل ليس قاتلًا؛ ما يهم هو الشجاعة للاستمرار.",
     author: "Winston Churchill",
     category: "Success",
+    translatedCategory: "النجاح",
   },
   {
     id: 5,
@@ -40,6 +44,7 @@ const quotes = [
     translatedQuote: "المستقبل ينتمي إلى أولئك الذين يؤمنون بجمال أحلامهم.",
     author: "Eleanor Roosevelt",
     category: "Dreams",
+    translatedCategory: "الأحلام",
   },
   {
     id: 6,
@@ -47,6 +52,7 @@ const quotes = [
     translatedQuote: "يبدو الأمر مستحيلًا دائمًا حتى يتم إنجازه.",
     author: "Nelson Mandela",
     category: "Courage",
+    translatedCategory: "الشجاعة",
   },
 ];
 
@@ -54,13 +60,30 @@ function Quotes() {
   const { isArabic } = useLanguage();
 
   const categories = [
-    "All",
-    "Life",
-    "Wisdom",
-    "Motivation",
-    "Success",
-    "Dreams",
-    "Courage",
+    {
+      category: "ALL",
+      translatedCategory: "الكل",
+    },
+    {
+      category: "Life",
+      translatedCategory: "الحياة",
+    },
+    {
+      category: "Wisdom",
+      translatedCategory: "الحكمة",
+    },
+    {
+      category: "Motivation",
+      translatedCategory: "التحفيز",
+    },
+    {
+      category: "Success",
+      translatedCategory: "النجاح",
+    },
+    {
+      category: "Philosophy",
+      translatedCategory: "الفلسفة",
+    },
   ];
 
   return (
@@ -117,10 +140,10 @@ function Quotes() {
         <div className="flex flex-wrap justify-center gap-3">
           {categories.map((category) => (
             <button
-              key={category}
+              key={category.category}
               className="border border-border px-5 py-2 text-xs font-medium text-muted transition-all hover:border-accent hover:bg-accent hover:text-white"
             >
-              {category === "All" ? (isArabic ? "الكل" : "All") : category}
+              {isArabic ? category.translatedCategory : category.category}
             </button>
           ))}
         </div>

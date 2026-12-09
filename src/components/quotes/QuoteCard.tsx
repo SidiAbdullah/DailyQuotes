@@ -8,6 +8,7 @@ interface Quote {
   translatedQuote: string;
   author: string;
   category: string;
+  translatedCategory: string;
 }
 
 interface QuoteCardProps {
@@ -55,8 +56,8 @@ function QuoteCard({ quote }: QuoteCardProps) {
     <article className="group flex min-h-[280px] flex-col border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg">
       {/* Category */}
       <div className="mb-7 flex items-center justify-between">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
-          {quote.category}
+        <span className="text-lg font-semibold uppercase tracking-[0.2em] text-accent">
+          {isArabic ? quote.translatedCategory : quote.category}
         </span>
 
         <span className="font-heading text-4xl leading-none text-accent/20">

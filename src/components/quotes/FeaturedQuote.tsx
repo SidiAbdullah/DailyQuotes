@@ -7,6 +7,7 @@ interface FeaturedQuoteProps {
   translatedQuote?: string;
   author: string;
   category: string;
+  translatedCategory?: string;
 }
 
 function FeaturedQuote({
@@ -14,6 +15,7 @@ function FeaturedQuote({
   translatedQuote,
   author,
   category,
+  translatedCategory,
 }: FeaturedQuoteProps) {
   const { isArabic } = useLanguage();
 
@@ -21,6 +23,8 @@ function FeaturedQuote({
   const [copied, setCopied] = useState(false);
 
   const displayedQuote = isArabic && translatedQuote ? translatedQuote : quote;
+  const displayedCategory =
+    isArabic && translatedCategory ? translatedCategory : category;
 
   const shareText = `"${displayedQuote}" — ${author}`;
 
@@ -54,17 +58,20 @@ function FeaturedQuote({
 
   return (
     <article className="relative overflow-hidden bg-[#242424] p-8 text-white md:p-12">
-      <div className="absolute right-8 top-4 font-heading text-9xl leading-none text-[#B89563]/20">
-        ”
+      {/* Category */}
+      <div className="mb-6 flex items-center justify-between">
+        <span className="text-lg font-semibold uppercase tracking-[0.2em] text-accent">
+          {displayedCategory}
+        </span>
+
+        <span className="font-heading text-8xl leading-none text-accent/20">
+          ”
+        </span>
       </div>
 
       <div className="relative z-10">
-        <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B89563]">
-          {category}
-        </span>
-
         <blockquote
-          className={`mt-8 max-w-4xl text-2xl leading-relaxed md:text-4xl ${
+          className={`max-w-4xl text-2xl leading-relaxed md:text-4xl ${
             isArabic ? "font-arabic" : "font-heading"
           }`}
         >

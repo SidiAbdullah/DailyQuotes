@@ -37,6 +37,13 @@ export function Footer() {
               {isArabic ? "استكشف الاقتباسات" : "Explore Quotes"}
             </Link>
 
+            <Link
+              to="/categories"
+              className="transition-colors hover:text-accent"
+            >
+              {isArabic ? "التصنيفات" : "Categories"}
+            </Link>
+
             <a
               href="#top"
               className="flex items-center gap-2 transition-colors hover:text-accent"
