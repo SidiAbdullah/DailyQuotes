@@ -2,17 +2,17 @@
 
 A bilingual quotes platform built with React and TypeScript, designed to help users discover meaningful quotes from notable authors.
 
-DailyQuotes provides a clean, editorial-style reading experience with support for both English and Arabic.
+🌐 **Live Demo:** https://dailyquotes1.vercel.app/
 
 ## Features
 
-- **Bilingual Experience:** Switch between English and Arabic with RTL support.
+- **Bilingual Experience:** English and Arabic support with RTL layout.
 - **Quote Collection:** Browse a curated collection of quotes.
-- **Author Information:** Explore quotes by their authors.
-- **Categories:** Discover quotes organized by different topics.
+- **Authors:** Explore quotes by notable authors.
+- **Categories:** Discover quotes organized by topics.
 - **Search & Filtering:** Find quotes by text, author, or category.
 - **Daily Quote:** Discover a featured quote every day.
-- **Share & Copy:** Easily copy and share quotes.
+- **Share & Copy:** Easily share or copy quotes.
 
 ## Tech Stack
 
@@ -25,4 +25,4 @@ DailyQuotes provides a clean, editorial-style reading experience with support fo
 
 ## Data Storage
 
-The application currently uses local JSON files to store quotes, authors, and categories.
+The application uses local JSON files to store quotes, authors, and categories.
